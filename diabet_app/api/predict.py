@@ -35,11 +35,7 @@ async def predict_price(diabet: DiabetPredictSchema):
     ]
 
     scaled_data = scaler.transform([features])
-    proba = float(model.predict_proba(scaled_data)[0][1])
-    has_diabetes = proba >= 0.5
+    pred = float(model.predict_proba(scaled_data)[0][1])
+    final_pred = "Approved" if int(pred) == 1 else 'Rejected'
 
-
-    return {
-        "diabetes": has_diabetes,
-        "probability": round(proba, 2)
-    }
+    return {"answer": final_pred}
